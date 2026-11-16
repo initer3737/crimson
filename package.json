@@ -9,7 +9,7 @@
     "preview": "vite preview"
   },
   "devDependencies": {
-    "ts-migrate": "^0.1.35",
+    "ts-migrate": "^0.0.0",
     "typescript": "~6.0.2",
     "vite": "^8.0.12"
   }

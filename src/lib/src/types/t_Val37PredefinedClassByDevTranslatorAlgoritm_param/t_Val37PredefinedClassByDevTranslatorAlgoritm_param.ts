@@ -1,0 +1,7 @@
+import type { t_BpDinval1TranslatorAlgoritm_param } from "../t_BpDinval1TranslatorAlgoritm_param/t_BpDinval1TranslatorAlgoritm_param"
+
+type t_Val37PredefinedClassByDevTranslatorAlgoritm_param=t_BpDinval1TranslatorAlgoritm_param
+
+export type {
+    t_Val37PredefinedClassByDevTranslatorAlgoritm_param
+}
