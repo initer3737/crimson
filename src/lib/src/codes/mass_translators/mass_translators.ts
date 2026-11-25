@@ -157,7 +157,7 @@ class MassTranslators{
               if(!/(?:\w+\-\w+\:\s*[^:]+\s*[\;]*)|(?:\w+\:\s*[^:]+\s*[\;]*)/.test(val))return
               if(!val.endsWith(";"))throw new Error(`your pure css must containt semicolon ; at the end please insert semicolon like background-color:blue; your pure css is ${el.getAttribute(this.#important_data.canvas_attr)} ${line_error} element after body tag`)
                 prop_val += val
-                //console.log("apa itu ",val)
+                // console.log("apa itu pure css ",val)
                 // console.log("apa itu2 ",prop_val)
             })
         }

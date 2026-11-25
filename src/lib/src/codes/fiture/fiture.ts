@@ -36,6 +36,7 @@ class Fiture {
         Utils.normalize({regex_patern:/\w+-\*\s*[^*]+\s*\*/g,class_name:class_name})
         Utils.normalize({regex_patern:/\w+-\&\s*[^\&]+\s*\&-\*\s*[^*]+\s*\*/g,class_name:class_name})
         const className=Utils.getClassName(class_name)
+        // console.log("console log get classname ",className)
         if(!className)return
         const breakpoints=this.#important_data.breakpoints
         const valid_breakpoints=["xs","sm","md","lg","xl"]
@@ -43,6 +44,7 @@ class Fiture {
             const match=token.match(/^@(\w+):(.+)$/)
             if(!match)return
             const [,br,rest]=match
+            // console.log("what is br ",br)
             if(!valid_breakpoints.includes(br)){
                 throw new Error(`breakpoint "${br}" is unknown, available breakpoint are ${valid_breakpoints.join(", ")} ${line_error} element after body tag `)
             }
@@ -58,7 +60,13 @@ class Fiture {
                 throw new Error(`class "${token}" is not a valid breakpoint utility class ${line_error} element after body tag `)
             }
             const selector=`.${Utils.escape_css({class_name:token}).replace(/([@:])/g,"\\$1")}`
+            // console.log("checking for selector ",selector," provalue ",prop_val)
             const media_rule=breakpoints.data_drawers({br,replace:`${selector}{${prop_val}}`})
+            if(this.#catchs.has(media_rule)){
+                return
+            }
+            this.#catchs.add(media_rule)
+            console.log("checking for media rule ",media_rule)
             Utils.register_style({result:media_rule})
         })
     }
@@ -332,7 +340,7 @@ variableStyle({class_name,line_error=null}) {
 //console.log("what is me ",line_error)
 
         // ? to search value in the style tag
-    const regex_catch_variable_elem=/(?:--[\w-\d]+:[\w\s-\d]+;)/g
+    const regex_catch_variable_elem=/(--[\w-]+:\s*[^;]+;)/g
     // ? to search value in the style tag
     // ! iterator_dinval1_styletag mengandung nested array
     //    ! t could be undefined 
@@ -362,17 +370,18 @@ variableStyle({class_name,line_error=null}) {
         // ?raw value berupa class dinamic biasa seperti px-*35rem*
         // console.log("caci ",is_no_in_caths)
         is_no_in_caths.forEach(val=>{
-            const escaped_clsnm=Utils.escape_css({class_name:val[0]})
+            // ? this is a css declaration (--var:value;) not a selector, so keep it raw
+            const variable_declaration=val[0]
                 ,rawdata=val[0]
                 catchs.add(rawdata)
-                 //console.log("dinvals ",escaped_clsnm)
-                Utils.register_style({result:escaped_clsnm,sisip:({value,style_tag})=>{
+                 //console.log("dinvals ",variable_declaration)
+                Utils.register_style({result:variable_declaration,sisip:({value,style_tag})=>{
                    // console.log("sisip adalah ",value)
-                   // console.log("result adalah ",escaped_clsnm)
+                   // console.log("result adalah ",variable_declaration)
                    const replace_style_tag=style_tag.replace(/\:root\s*?\{([\s\S]*?)\}/gi,(full_match,g1,offset,str)=>{
                       const return_val=`:root{
                         ${g1}
-                        ${escaped_clsnm}
+                        ${variable_declaration}
                     }`.trim()
                      //console.log("checking the textContent of styletag... ",return_val)
                       return return_val
@@ -396,7 +405,7 @@ variableStyle({class_name,line_error=null}) {
 */
 predefined37And10VariantsChecker({class_name,line_error=null}) { 
    //todo cari yang ada pola (?:[\w-]+) 
-   // console.log("besplatna ",class_name)
+//    console.log("besplatna ",class_name)
     const class_name_attr=Utils.getClassName(class_name)
             this.#mass_translator.Val37PredefinedClassByDevTranslatorAlgoritm({el:class_name,line_error,g2:class_name_attr,prop_val_result:({result})=>{
                     //prop_val+=result
@@ -405,10 +414,11 @@ predefined37And10VariantsChecker({class_name,line_error=null}) {
 
             this.#mass_translator.variantsPredefinedClassByDevTranslatorAlgoritm({el:class_name,line_error,g2:class_name_attr,prop_val_result:({result})=>{
                     //prop_val+=result
-                    // console.log("37 by dev ",result)
+                    // console.log("10 variants by dev ",result)
              }})
   
 }
+
 }
 
 export{Fiture}
