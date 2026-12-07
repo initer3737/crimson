@@ -8,8 +8,14 @@ misal bg-blue-100 atau pt-39 maka akan error
 1.untuk dinval1[beres] dinval2[beres] 
 ============
 urutan translation di framework ini
-    -dinval1 (w-**) = bg-*orange*
-    -dinval 2 (\w+-&[^&]+&-*[^*]+*)=m-&top&-*12rem*
-    -pure css (\w+\-\w+\:[^\;]+\;) = text-transform:uppercase;
-    -37 defined class by dev 
-    -10 variants
+    -dinval1 (w-**) = bg-*orange* [bekerja]
+    -dinval 2 (\w+-&[^&]+&-*[^*]+*)=m-&top&-*12rem* [bekerja]
+    -pure css (\w+\-\w+\:[^\;]+\;) = text-transform:uppercase;[tidak bekerja]
+    -37 defined class by dev[bekerja] 
+    -10 variants [bekerja]
+
+
+    breakpointClass ada di file fiture dan dipanggil di dalam file crimson_syle.ts
+
+    untuk pure css gak bekerja
+file fiture.ts line 36 pisahkan jadi classname,dan token css pakai regex dan ditranslate 

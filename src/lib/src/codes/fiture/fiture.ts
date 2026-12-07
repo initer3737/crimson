@@ -32,6 +32,71 @@ class Fiture {
      * @param {(null|number)} obj.line_error
      * @return void
      */
+    breakpointClassDynamic({class_name,line_error=null}) {
+        Utils.normalize({regex_patern:/\w+-\*\s*[^*]+\s*\*/g,class_name:class_name})
+        Utils.normalize({regex_patern:/\w+-\&\s*[^\&]+\s*\&-\*\s*[^*]+\s*\*/g,class_name:class_name})
+        let className = (class_name?.getAttribute(this.#important_data.canvas_attr) ?? "").replace(/\w+-\*\s*[^*]+\s*\*/g,(match:string)=>{
+          return match.replace(/\s+/g,"")
+        })
+        // ? return jika bukan @
+        // console.log("console log get classname ",className)
+        if(!className)return
+        // console.log("console log get classname ",className)
+        // console.log("console log get classname2 ",class_name)
+        const breakpoints=this.#important_data.breakpoints
+        const valid_breakpoints=["xs","sm","md","lg","xl"]
+        className.split(/\s+/).filter(Boolean).forEach(token=>{
+            const match=token.match(/^@(\w+):(.+)$/)
+            if(!match)return
+            const [,br,rest]=match
+            // console.log("what is br ",br)
+            const class_name_token=rest
+            // console.log("classname token ",class_name_token)
+            if(!valid_breakpoints.includes(br)){
+                throw new Error(`breakpoint "${br}" is unknown, available breakpoint are ${valid_breakpoints.join(", ")} ${line_error} element after body tag `)
+            }
+            // always generate one media query per breakpoint class
+            let prop_val=""
+            const collect=({result}:{result:string})=>{prop_val+=result}
+            this.#mass_translator.Dinval1TranslatorAlgoritm({el:class_name_token,line_error,g2:rest,prop_val_result:collect})
+            this.#mass_translator.Dinval2TranslatorAlgoritm({el:class_name_token,line_error,g2:rest,prop_val_result:collect})
+            this.#mass_translator.PureCssTranslatorAlgoritm({el:class_name_token,line_error,g2:rest,prop_val_result:collect})
+            this.#mass_translator.Val37PredefinedClassByDevTranslatorAlgoritm({el:class_name_token,line_error,g2:rest,prop_val_result:collect})
+            this.#mass_translator.variantsPredefinedClassByDevTranslatorAlgoritm({el:class_name_token,line_error,g2:rest,prop_val_result:collect})
+            if(!prop_val.trim()){
+                throw new Error(`class "${token}" is not a valid breakpoint utility class ${line_error} element after body tag `)
+            }
+            // console.log("siapa tokent ",token)
+            // console.log("siapa class_name ",class_name)
+            const regex_to_extract_classname=/(\w+)-\^\s*[^\^]+\s*\^/g
+            const real_classname_iterator=[...className.matchAll(regex_to_extract_classname)]
+            let real_Classname=""
+            for(const res of real_classname_iterator){
+                 real_Classname=res[1]
+                // console.log("jakarta panas ",res[1])
+            }
+            console.log("real classname ",real_classname_iterator)
+            const selector=`.${Utils.escape_css({class_name:real_Classname}).replace(/([@:])/g,"\\$1")}`
+            // console.log("checking for selector ",selector," provalue ",prop_val)
+            const media_rule=breakpoints.data_drawers({br,replace:`${selector}{${prop_val}}`})
+            if(this.#catchs.has(media_rule)){
+                return
+            }
+            this.#catchs.add(media_rule)
+            console.log("checking for media rule dinamyc class ",class_name)
+            console.log("checking for media rule dinamyc ",media_rule)
+            Utils.register_style({result:media_rule})
+        })
+    }
+    /**
+     * @desc translate a responsive class such as @md:bg-blue-90 into a media query
+     * and register it into our style tag. The class name keeps its breakpoint
+     * prefix so the css selector still matches the element class attribute.
+     * @param {object} obj
+     * @param {HTMLElement} obj.class_name
+     * @param {(null|number)} obj.line_error
+     * @return void
+     */
     breakpointClass({class_name,line_error=null}) {
         Utils.normalize({regex_patern:/\w+-\*\s*[^*]+\s*\*/g,class_name:class_name})
         Utils.normalize({regex_patern:/\w+-\&\s*[^\&]+\s*\&-\*\s*[^*]+\s*\*/g,class_name:class_name})
@@ -53,7 +118,7 @@ class Fiture {
             const collect=({result}:{result:string})=>{prop_val+=result}
             this.#mass_translator.Dinval1TranslatorAlgoritm({el:class_name,line_error,g2:rest,prop_val_result:collect})
             this.#mass_translator.Dinval2TranslatorAlgoritm({el:class_name,line_error,g2:rest,prop_val_result:collect})
-            this.#mass_translator.PureCssTranslatorAlgoritm({el:class_name,line_error,g2:rest,prop_val_result:collect})
+            // this.#mass_translator.PureCssTranslatorAlgoritm({el:class_name,line_error,g2:rest,prop_val_result:collect})
             this.#mass_translator.Val37PredefinedClassByDevTranslatorAlgoritm({el:class_name,line_error,g2:rest,prop_val_result:collect})
             this.#mass_translator.variantsPredefinedClassByDevTranslatorAlgoritm({el:class_name,line_error,g2:rest,prop_val_result:collect})
             if(!prop_val.trim()){

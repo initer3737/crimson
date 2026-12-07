@@ -26,6 +26,7 @@ class CrimsonStyle {
         #breakpointClass
         #std_attr_html_tag
         #dict
+        #breakpointClassDynamic
         #std_prefix
         #catch_data=new CatchData()
         #catchs=this.#catch_data.generateCatch()
@@ -44,6 +45,7 @@ class CrimsonStyle {
         this.#dinamycVal2 =this.#fiture.dinamycVal2.bind(this.#fiture)
         this.#predefined37And10VariantsChecker =this.#fiture.predefined37And10VariantsChecker.bind(this.#fiture)
         this.#breakpointClass =this.#fiture.breakpointClass.bind(this.#fiture)
+        this.#breakpointClassDynamic =this.#fiture.breakpointClassDynamic.bind(this.#fiture)
         this.#scanDoms=this.#dom_scanner.scanDoms.bind(this.#dom_scanner)
         const kamus=new Dictionary().get()
         ,std_attr_html_tag =this.#important_data.attr_html_tag
@@ -95,8 +97,9 @@ type t_scanDoms_param={
                 //dinamyc canvas
                 if ( val.tagName.toLowerCase() === this.#important_data.custom_elements_dinamyc_class) {
                    // if (val.hasAttribute(this.#canvas_attr)) {
-                        this.#dinamycClass({class_name:val,line_error:index})
-                   // }
+                    this.#dinamycClass({class_name:val,line_error:index})
+                    this.#breakpointClassDynamic({class_name:val,line_error:index})
+                    // }
                 }
               //dinamyc val2
                 this.#dinamycVal2({class_name:val,line_error:index})
